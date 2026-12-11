@@ -1,0 +1,653 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-display: var(--font-syne), 'Syne', system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), 'JetBrains Mono', monospace;
+}
+
+.font-syne {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-id {
+  font-family: var(--font-mono);
+}
+
+/* ── G-03 Layout, Touch Targets & Safe Areas ── */
+.screen-pad {
+  padding-inline: 16px;
+}
+
+.pb-nav {
+  padding-bottom: max(100px, calc(84px + env(safe-area-inset-bottom)));
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tap-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.tap-preferred {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.tap-cta {
+  min-height: 56px;
+}
+
+/* ── G-07 Motion Spec (Nothing > 500ms for feedback) ── */
+@keyframes kaizy-screen-forward {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes kaizy-screen-back {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes kaizy-sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes kaizy-payment-radial {
+  from { transform: scale(0.2); opacity: 0.9; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes kaizy-checkmark-draw {
+  from { stroke-dashoffset: 48; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes kaizy-accepted-flash {
+  0% { opacity: 0; }
+  40% { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+
+.motion-screen-forward {
+  animation: kaizy-screen-forward 280ms cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+.motion-screen-back {
+  animation: kaizy-screen-back 240ms cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+.motion-sheet {
+  animation: kaizy-sheet-up 350ms cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+.motion-toggle {
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease;
+}
+
+.motion-payment-radial {
+  animation: kaizy-payment-radial 450ms cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+.motion-checkmark-draw {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: kaizy-checkmark-draw 420ms cubic-bezier(0, 0, 0.2, 1) 80ms forwards;
+}
+
+.motion-accepted-flash {
+  animation: kaizy-accepted-flash 200ms ease-out forwards;
+}
+
+html, body {
+  background-color: var(--bg-app);
+  color: var(--text-1);
+  min-height: 100%;
+  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+}
+
+/* ═══════════════════════════════════════
+   KAIZY DESIGN SYSTEM v4.0
+   "The Digital Artisan" — Editorial Precision
+   Ported from Stitch Kaizzy Project
+   Font: Epilogue + Plus Jakarta Sans + JetBrains Mono
+   Colors: Material You Fidelity · #FF6B00 Saffron
+   ═══════════════════════════════════════ */
+
+/* ── WHITE / LIGHT THEME ── */
+:root, .light {
+  /* ── Brand: Saffron Energy ── */
+  --brand:          #FF6B00;
+  --brand-pressed:  #CC5200;
+  --brand-soft:     #FF9E66;
+  --brand-dark:     #CC5200;
+  --brand-light:    #FFF0EB;
+  --brand-glow:     rgba(255,107,0,0.20);
+  --brand-tint:     rgba(255,107,0,0.08);
+
+  /* ── Light Mode Surfaces (bg-0..bg-3 + app aliases) ── */
+  --bg-0:           #F5F5F7;
+  --bg-1:           #FFFFFF;
+  --bg-2:           #FFFFFF;
+  --bg-3:           #F0F0F2;
+  --bg-app:         #F5F5F7;
+  --bg-surface:     #FFFFFF;
+  --bg-card:        #FFFFFF;
+  --bg-elevated:    #F0F0F2;
+  --bg-highest:     #E2E8F0;
+  --bg-lowest:      #FFFFFF;
+  --bg-overlay:     rgba(245,245,247,0.92);
+  --bg-input:       #F0F0F2;
+
+  /* ── Light Mode Typography (4.5:1+ contrast) ── */
+  --text-1:         #09090B;
+  --text-2:         #3F3F46;
+  --text-3:         #52525B;
+
+  /* ── Semantic Colors ── */
+  --success:        #00D084;
+  --success-tint:   rgba(0,208,132,0.10);
+  --danger:         #FF3333;
+  --danger-dark:    #CC1A1A;
+  --danger-tint:    rgba(255,51,51,0.10);
+  --warning:        #FFB800;
+  --warning-tint:   rgba(255,184,0,0.10);
+  --info:           #3B7DFF;
+  --info-tint:      rgba(59,125,255,0.10);
+
+  /* ── Trust: Tertiary Blue ── */
+  --trust:          #3B7DFF;
+  --trust-soft:     #2563EB;
+  --trust-tint:     rgba(59,125,255,0.10);
+
+  /* ── Crisp Borders ── */
+  --border-1:       #E4E4E7;
+  --border-2:       #D4D4D8;
+
+  /* ── Secondary ── */
+  --secondary:      #FF6B00;
+  --secondary-container: #FFF0EB;
+
+  /* ── Map ── */
+  --map-bg:         #080808;
+  --map-road:       #1A1A1C;
+
+  /* ── Shadows ── */
+  --shadow-brand:   0 10px 25px -4px rgba(255,107,0,0.30);
+  --shadow-card:    0 2px 12px -2px rgba(9,9,11,0.06), 0 1px 4px -1px rgba(9,9,11,0.04);
+  --shadow-sm:      0 1px 3px 0 rgba(9,9,11,0.05);
+  --shadow-float:   0 20px 30px -6px rgba(9,9,11,0.10), 0 8px 12px -4px rgba(9,9,11,0.06);
+
+  /* ── Gradients ── */
+  --gradient-hero:  linear-gradient(135deg, #FF8C38 0%, #FF6B00 100%);
+  --gradient-cta:   linear-gradient(135deg, #FF6B00 0%, #CC5200 100%);
+  --gradient-trust: linear-gradient(135deg, #3B7DFF 0%, #2563EB 100%);
+
+  --background:     #F5F5F7;
+  --foreground:     #09090B;
+}
+
+/* ── DARK THEME OVERRIDE (Default) ── */
+.dark {
+  --brand:          #FF6B00;
+  --brand-pressed:  #CC5200;
+  --brand-soft:     #FFB693;
+  --brand-dark:     #CC5200;
+  --brand-light:    #FFDBCC;
+  --brand-glow:     rgba(255,107,0,0.25);
+  --brand-tint:     rgba(255,107,0,0.08);
+
+  --bg-0:           #080808;
+  --bg-1:           #111111;
+  --bg-2:           #1A1A1C;
+  --bg-3:           #222226;
+  --bg-app:         #080808;
+  --bg-surface:     #111111;
+  --bg-card:        #1A1A1C;
+  --bg-elevated:    #222226;
+  --bg-highest:     #2E2E34;
+  --bg-lowest:      #050505;
+  --bg-overlay:     rgba(8,8,8,0.88);
+  --bg-input:       #111111;
+
+  --success:        #00D084;
+  --success-tint:   rgba(0,208,132,0.12);
+  --danger:         #FF3333;
+  --danger-dark:    #CC1A1A;
+  --danger-tint:    rgba(255,51,51,0.12);
+  --warning:        #FFB800;
+  --warning-tint:   rgba(255,184,0,0.12);
+  --info:           #3B7DFF;
+  --info-tint:      rgba(59,125,255,0.12);
+
+  --trust:          #3B7DFF;
+  --trust-soft:     #60A5FA;
+  --trust-tint:     rgba(59,125,255,0.12);
+
+  --text-1:         #FFFFFF;
+  --text-2:         #D4D4D8;
+  --text-3:         #A1A1AA;
+
+  --border-1:       rgba(255,255,255,0.08);
+  --border-2:       rgba(255,255,255,0.14);
+
+  --secondary:      #FF6B00;
+  --secondary-container: #7B3409;
+
+  --map-bg:         #080808;
+  --map-road:       #1A1A1C;
+
+  --shadow-brand:   0 8px 32px -4px rgba(255,107,0,0.30);
+  --shadow-card:    0 4px 24px -4px rgba(229,226,225,0.04);
+  --shadow-sm:      0 2px 8px -2px rgba(229,226,225,0.06);
+  --shadow-float:   0 12px 40px -4px rgba(229,226,225,0.08);
+
+  --gradient-hero:  linear-gradient(135deg, #FFB693 0%, #FF6B00 100%);
+  --gradient-cta:   linear-gradient(135deg, #FF6B00 0%, #A04100 100%);
+  --gradient-trust: linear-gradient(135deg, #059EFF 0%, #003257 100%);
+
+  --background:     #131313;
+  --foreground:     #E5E2E1;
+}
+
+/* ── RADII: Artisan (no sharp corners < 8px) ── */
+:root {
+  --r-sm:    8px;
+  --r-md:   12px;
+  --r-lg:   16px;
+  --r-xl:   24px;
+  --r-full: 999px;
+}
+
+/* ── RESET ── */
+* { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-app);
+  color: var(--text-1);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+}
+
+/* ── TYPOGRAPHY: Tri-Font System ── */
+h1, h2, h3, .display, .headline {
+  font-family: 'Epilogue', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.font-display { font-family: 'Epilogue', system-ui, sans-serif; }
+.font-body    { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.font-data    { font-family: 'JetBrains Mono', monospace; }
+
+/* ── SMOOTH THEME TRANSITIONS ── */
+body, .theme-transition, .theme-transition * {
+  transition: background-color 0.3s cubic-bezier(0.4,0,0.2,1),
+              border-color 0.3s cubic-bezier(0.4,0,0.2,1),
+              color 0.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 0; height: 0; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ─── MAP ─── */
+.map-road-h { position: absolute; height: 1px; width: 100%; background: var(--map-road); left: 0; }
+.map-road-v { position: absolute; width: 1px; height: 100%; background: var(--map-road); top: 0; }
+.map-dot { position: absolute; border-radius: 50%; animation: map-pulse 3s ease-in-out infinite; }
+@keyframes map-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+/* ─── PULSE ANIMATIONS ─── */
+.sos-pulse { animation: sos-glow 2s ease-in-out infinite; }
+@keyframes sos-glow {
+  0%,100% { box-shadow: 0 0 0 0 rgba(255,180,171,0.4); }
+  50%     { box-shadow: 0 0 0 14px rgba(255,180,171,0); }
+}
+
+.online-dot { animation: dot-pulse 2s ease-in-out infinite; }
+@keyframes dot-pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(52,211,153,0.5); }
+  50%     { box-shadow: 0 0 0 6px rgba(52,211,153,0); }
+}
+
+.live-pulse { animation: live-blink 1.5s ease-in-out infinite; }
+@keyframes live-blink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* ─── RADAR / SEARCH ─── */
+@keyframes ring-expand { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
+@keyframes radar-spin  { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* ─── WORKER PIN ─── */
+@keyframes wpin-move   { 0% { left: 15%; } 100% { left: 52%; } }
+@keyframes wpin-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* ─── MICRO ANIMATIONS (Kinetic Trust) ─── */
+@keyframes slide-up    { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes slide-down  { from { transform: translateY(-18px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes scale-in    { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes fade-in     { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bounce-in   { 0% { transform: scale(0); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes float       { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes shimmer     { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes confetti    { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(100px) rotate(360deg); opacity: 0; } }
+@keyframes typing      { 0%,60%,100% { opacity: 0.3; } 30% { opacity: 1; } }
+@keyframes countdown-ring { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 283; } }
+@keyframes number-tick { 0% { transform: translateY(-100%); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+
+/* ── Spring Physics ── */
+@keyframes spring-in {
+  0%   { transform: scale(0.5); opacity: 0; }
+  60%  { transform: scale(1.06); }
+  80%  { transform: scale(0.97); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Animation utilities */
+.anim-up    { animation: slide-up 0.45s cubic-bezier(0.16,1,0.3,1) both; }
+.anim-down  { animation: slide-down 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+.anim-scale { animation: scale-in 0.35s cubic-bezier(0.34,1.56,0.64,1) both; }
+.anim-fade  { animation: fade-in 0.35s ease both; }
+.anim-pop   { animation: bounce-in 0.5s cubic-bezier(0.34,1.56,0.64,1) both; }
+.anim-float { animation: float 3s ease-in-out infinite; }
+.anim-spring { animation: spring-in 0.6s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+/* Stagger children */
+.stagger > * { animation: slide-up 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+.stagger > *:nth-child(1) { animation-delay: 0.04s; }
+.stagger > *:nth-child(2) { animation-delay: 0.08s; }
+.stagger > *:nth-child(3) { animation-delay: 0.12s; }
+.stagger > *:nth-child(4) { animation-delay: 0.16s; }
+.stagger > *:nth-child(5) { animation-delay: 0.20s; }
+.stagger > *:nth-child(6) { animation-delay: 0.24s; }
+.stagger > *:nth-child(7) { animation-delay: 0.28s; }
+.stagger > *:nth-child(8) { animation-delay: 0.32s; }
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,0.04) 25%,
+    rgba(0,0,0,0.08) 50%,
+    rgba(0,0,0,0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: kaizy-shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--r-md);
+}
+.dark .skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 25%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: kaizy-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes kaizy-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Chat typing */
+.typing-dot { animation: typing 1.4s infinite both; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Shake animation */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Sonar rings for SOS dispatch */
+@keyframes sonar-ring {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+.sonar-ring-1 { animation: sonar-ring 3s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; }
+.sonar-ring-2 { animation: sonar-ring 3s cubic-bezier(0.2, 0.8, 0.2, 1) 1s infinite; }
+.sonar-ring-3 { animation: sonar-ring 3s cubic-bezier(0.2, 0.8, 0.2, 1) 2s infinite; }
+
+@keyframes pop-dot {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop-in { animation: pop-dot 0.5s ease-out forwards; }
+
+/* ── GLASSMORPHISM (Stitch "Glass & Gradient" Rule) ── */
+.glass {
+  background: var(--bg-overlay);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+}
+
+/* ── GRADIENT TEXT ── */
+.text-gradient {
+  background: linear-gradient(135deg, var(--brand-soft), var(--brand));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-gradient-trust {
+  background: var(--gradient-trust);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── CTA BUTTON: Saffron Gradient ── */
+.btn-cta {
+  background: var(--gradient-cta);
+  color: #FFFFFF;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--r-lg);
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;
+}
+.btn-cta:active {
+  transform: scale(0.96);
+}
+.btn-cta:hover {
+  box-shadow: var(--shadow-brand);
+}
+
+/* ── TRUST BADGE (Blue Glass) ── */
+.trust-badge {
+  background: var(--trust-tint);
+  color: var(--trust);
+  backdrop-filter: blur(8px);
+  border-radius: var(--r-full);
+  padding: 2px 10px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ── TONAL CARD (No-Line Rule) ── */
+.tonal-card {
+  background: var(--bg-card);
+  border-radius: var(--r-xl);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  /* NO border — tonal depth only */
+}
+.tonal-card-elevated {
+  background: var(--bg-elevated);
+  border-radius: var(--r-lg);
+  padding: 16px;
+}
+
+/* ── LIVE INDICATOR ── */
+.live-badge::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  background: var(--success);
+  border-radius: 50%;
+  margin-right: 5px;
+  animation: dot-pulse 2s ease-in-out infinite;
+}
+
+/* ─── RESPONSIVE — Small phones ─── */
+@media (max-width: 380px) {
+  body { font-size: 14px; }
+}
+
+/* ─── DESKTOP LAYOUT (lg: 1024px+) ─── */
+@media (min-width: 1024px) {
+  /* html/body fill with soft surface — sidebar + content sit on top */
+  html, body { background: var(--bg-surface); }
+
+  /* Mobile nav bottom padding is not needed on desktop — collapse it */
+  .pb-28 { padding-bottom: 1.5rem !important; }
+  .pb-24 { padding-bottom: 1.5rem !important; }
+
+  /* Content column gets a subtle elevation shadow on desktop */
+  .desktop-content-col {
+    background: var(--bg-app);
+    box-shadow: 0 0 40px -4px rgba(15,23,42,0.08), 0 0 1px 1px var(--border-1);
+  }
+}
+
+/* ─── HAPTIC ─── */
+@media (hover: none) {
+  .haptic:active { transform: scale(0.96); transition: transform 0.1s cubic-bezier(0.34,1.56,0.64,1); }
+}
+
+/* ─── PWA ─── */
+@media (display-mode: standalone) {
+  body { padding-top: env(safe-area-inset-top); }
+}
+
+/* ─── CONFETTI (Review page celebration) ─── */
+@keyframes confetti {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ─── FADE IN (Splash screen) ─── */
+@keyframes fade-in {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── SCALE (Star rating tap) ─── */
+.anim-scale {
+  animation: anim-scale-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes anim-scale-in {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ─── SLIDE UP (Bottom sheets, modals) ─── */
+.anim-up {
+  animation: anim-slide-up 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes anim-slide-up {
+  0% { transform: translateY(40px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ─── SPRING (Success celebrations) ─── */
+.anim-spring {
+  animation: anim-spring-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes anim-spring-in {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ─── LIVE BLINK (Countdown urgency) ─── */
+@keyframes live-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ─── NO SCROLLBAR ─── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── LOADING BAR (Splash screen) ─── */
+@keyframes loading-bar {
+  0% { width: 0%; margin-left: 0; }
+  50% { width: 100%; margin-left: 0; }
+  100% { width: 0%; margin-left: 100%; }
+}
+
+/* ─── SPIN (Admin refresh) ─── */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── BOUNCE IN (Success checkmark) ─── */
+@keyframes bounce-in {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* ─── CONFETTI FALL (Celebrations) ─── */
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ─── MAP PULSE (GPS marker) ─── */
+@keyframes map-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+@keyframes gps-ring {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  50% { opacity: 0.3; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* ─── TRACK PULSE (Worker tracking) ─── */
+@keyframes track-pulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* ─── MAPBOX OVERRIDES ─── */
+#kaizy-gps-arrow svg { transition: transform 0.3s ease-out; }
+.mapboxgl-ctrl-attrib { display: none !important; }
+.mapboxgl-ctrl-logo { display: none !important; }
+#worker-tracker { transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+
+/* ─── MISSING ANIMATIONS ─── */
+.animate-bounce-in { animation: bounce-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.animate-scale-in { animation: scale-in 0.3s ease-out both; }
+@keyframes bounce-in { 0% { transform: scale(0); opacity: 0; } 60% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes scale-in { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+/* ─── VOICE SEARCH BARS ─── */
+@keyframes voice-bar {
+  from { height: 4px; }
+  to { height: 20px; }
+}
